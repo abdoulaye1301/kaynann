@@ -15,7 +15,7 @@ st.logo(profil)
 
 # --- Authentification simple ---
 #USER = "AFRIKA LEYRI"
-PASSWORD = "AFR"
+PASSWORD = "AFRIKA LEYRI 26"
 
 if "authentifie" not in st.session_state:
     st.session_state.authentifie = False
@@ -655,13 +655,25 @@ def afrikaleyri(base):
   
 # --- Page 1 : KAYNANN ---
 if page == "KAYNANN":
-    sectio= st.sidebar.radio(
-            "Équipe",("B2B", "B2C")
-        )
-    if sectio == "B2B":
-        kaynann(base_kaynann)  
-    elif sectio == "B2C":
-        kaynann_b2c()
+    if not st.session_state.authentifie:
+        st.warning("Veuillez vous connecter pour accéder aux données.")
+        login()
+        if st.session_state.authentifie:
+            sectio= st.sidebar.radio(
+                    "Équipe",("B2B", "B2C")
+                )
+            if sectio == "B2B":
+                kaynann(base_kaynann)  
+            elif sectio == "B2C":
+                kaynann_b2c()
+    else:
+        sectio= st.sidebar.radio(
+                "Équipe",("B2B", "B2C")
+            )
+        if sectio == "B2B":
+            kaynann(base_kaynann)  
+        elif sectio == "B2C":
+            kaynann_b2c()
 
 # --- Page 2 : Tableau de bord (protégé) ---
 elif page == "AFRIKA LEYRI":
